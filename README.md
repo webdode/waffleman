@@ -68,6 +68,21 @@ python3 -m http.server 8080
 # buka http://localhost:8080
 ```
 
+## 🖼️ Upload Foto (Format WebP)
+
+Karena website ini statis (tanpa backend), foto disimpan di folder `images/` (`images/waffles/`, `images/tours/`, `images/hero/`) dalam format `.webp`.
+
+**Cara termudah (tanpa install apa-apa):**
+1. Buka `tools/webp-converter.html` di browser (cukup double-click).
+2. Seret/pilih foto JPG atau PNG Anda → otomatis diubah ke `.webp` dan dikecilkan ukurannya.
+3. Simpan hasil `.webp` ke folder `images/waffles/` (atau `images/tours/` / `images/hero/`).
+4. Ganti `src="..."` pada `<img>` di HTML dengan path yang ditampilkan (misalnya `images/waffles/strawberry-waffle.webp`).
+
+**Alternatif via Terminal** (jika sudah install `pip3 install pillow` atau `cwebp`):
+```bash
+python3 tools/convert-to-webp.py --delete-originals
+```
+
 ## 🚀 Hosting
 
 - **GitHub Pages:** push ke repo → Settings › Pages › Branch `main` / root.

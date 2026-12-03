@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waffleman — WebP Photo Converter</title>
+  <style>
+    :root {
+      --cream: #fff8ec;
+      --cream-2: #f7ead2;
+      --waffle: #c8862a;
+      --waffle-dark: #7a4a14;
+      --charcoal: #2a2522;
+      --muted: #6f625a;
+      --green: #1f8a5b;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.5;
+      padding: 32px 16px;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.8rem; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(122, 74, 20, 0.1);
+      margin-bottom: 20px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #e6d5b8;
+      background: var(--white);
+      font-size: 0.95rem;
+    }
+    .dropzone {
+      border: 2.5px dashed var(--waffle);
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .dropzone.is-drag { background: var(--cream-2); transform: scale(1.01); }
+    .dropzone strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+    .dropzone span { color: var(--muted); font-size: 0.9rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px; border: 0;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      background: var(--waffle); color: var(--white);
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--waffle-dark); }
+    .btn--green { background: var(--green); }
+    .btn--green:hover { background: #146444; }
+    .btn--sm { padding: 7px 14px; font-size: 0.82rem; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+    .list { display: grid; gap: 12px; }
+    .item {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--cream);
+    }
+    .item img {
+      width: 72px; height: 54px; object-fit: cover;
+      border-radius: 10px; background: var(--cream-2);
+    }
+    .item__name { font-weight: 700; font-size: 0.95rem; word-break: break-word; }
+    .item__meta { font-size: 0.82rem; color: var(--muted); }
+    .item__meta b { color: var(--green); }
+    code {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      background: var(--white);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--waffle-dark);
+    }
+    @media (max-width: 540px) {
+      .item { grid-template-columns: 56px 1fr; }
+      .item > :last-child { grid-column: 1 / -1; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🧇 Waffleman — WebP Photo Converter</h1>
+    <p class="sub">Ubah foto JPG/PNG menjadi format <b>.webp</b> langsung di browser (tanpa internet, tanpa install aplikasi). Simpan hasilnya ke folder <code>images/</code>.</p>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label for="folder">Target Folder (untuk path HTML)</label>
+          <select id="folder">
+            <option value="images/waffles">images/waffles/</option>
+            <option value="images/tours">images/tours/</option>
+            <option value="images/hero">images/hero/</option>
+            <option value="images">images/</option>
+          </select>
+        </div>
+        <div>
+          <label for="maxWidth">Lebar Maksimal</label>
+          <select id="maxWidth">
+            <option value="800" selected>800px (Menu &amp; Kartu Tur)</option>
+            <option value="1600">1600px (Hero / Banner)</option>
+            <option value="0">Ukuran Asli</option>
+          </select>
+        </div>
+        <div>
+          <label for="quality">Kualitas WebP: <span id="qVal">82%</span></label>
+          <input id="quality" type="range" min="50" max="95" value="82">
+        </div>
+      </div>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Pilih atau seret foto ke sini">
+        <strong>Klik untuk pilih foto, atau seret foto ke sini</strong>
+        <span>Mendukung JPG, PNG, GIF — bisa pilih banyak foto sekaligus</span>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden>
+      </div>
+    </div>
+
+    <div class="card" id="resultsCard" hidden>
+      <div class="toolbar">
+        <strong id="summary">0 foto dikonversi</strong>
+        <button type="button" class="btn btn--green" id="downloadAll">Download Semua (.webp)</button>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const dropzone = document.getElementById("dropzone");
+      const fileInput = document.getElementById("fileInput");
+      const maxWidthEl = document.getElementById("maxWidth");
+      const qualityEl = document.getElementById("quality");
+      const qVal = document.getElementById("qVal");
+      const folderEl = document.getElementById("folder");
+      const resultsCard = document.getElementById("resultsCard");
+      const list = document.getElementById("list");
+      const summary = document.getElementById("summary");
+      const downloadAllBtn = document.getElementById("downloadAll");
+
+      let converted = [];
+
+      qualityEl.addEventListener("input", () => {
+        qVal.textContent = qualityEl.value + "%";
+      });
+
+      dropzone.addEventListener("click", () => fileInput.click());
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+      dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("is-drag"); });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-drag"));
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("is-drag");
+        if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+      });
+      fileInput.addEventListener("change", () => {
+        if (fileInput.files.length) handleFiles(fileInput.files);
+        fileInput.value = "";
+      });
+
+      function slugName(filename) {
+        const base = filename.replace(/\.[^.]+$/, "");
+        return base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "photo";
+      }
+
+      function formatKB(bytes) {
+        return (bytes / 1024).toFixed(1) + " KB";
+      }
+
+      function convertFile(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          const srcUrl = URL.createObjectURL(file);
+          img.onload = () => {
+            URL.revokeObjectURL(srcUrl);
+            const maxW = parseInt(maxWidthEl.value, 10);
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            if (maxW > 0 && w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const q = parseInt(qualityEl.value, 10) / 100;
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error("Browser tidak mendukung ekspor WebP."));
+              const outName = slugName(file.name) + ".webp";
+              resolve({
+                outName,
+                origSize: file.size,
+                newSize: blob.size,
+                width: w,
+                height: h,
+                url: URL.createObjectURL(blob),
+              });
+            }, "image/webp", q);
+          };
+          img.onerror = () => { URL.revokeObjectURL(srcUrl); reject(new Error("Gagal membaca " + file.name)); };
+          img.src = srcUrl;
+        });
+      }
+
+      async function handleFiles(files) {
+        const folder = folderEl.value;
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) continue;
+          try {
+            const res = await convertFile(file);
+            converted.push(res);
+
+            const saved = Math.max(0, Math.round((1 - res.newSize / res.origSize) * 100));
+            const row = document.createElement("div");
+            row.className = "item";
+            row.innerHTML = `
+              <img src="${res.url}" alt="${res.outName}">
+              <div>
+                <div class="item__name">${res.outName} (${res.width}×${res.height})</div>
+                <div class="item__meta">${formatKB(res.origSize)} → ${formatKB(res.newSize)} <b>(-${saved}%)</b></div>
+                <code>src="${folder}/${res.outName}"</code>
+              </div>
+              <a class="btn btn--sm" href="${res.url}" download="${res.outName}">Download</a>
+            `;
+            list.appendChild(row);
+          } catch (err) {
+            alert(err.message);
+          }
+        }
+        if (converted.length) {
+          resultsCard.hidden = false;
+          summary.textContent = converted.length + " foto siap (.webp)";
+        }
+      }
+
+      downloadAllBtn.addEventListener("click", () => {
+        converted.forEach((item, idx) => {
+          setTimeout(() => {
+            const a = document.createElement("a");
+            a.href = item.url;
+            a.download = item.outName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          }, idx * 180);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

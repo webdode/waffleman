@@ -5,7 +5,7 @@
    ============================================================ */
 const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_DISINI";
 
-const WHATSAPP_NUMBER = "6281234567890";          // international format, no "+" / spaces
+const WHATSAPP_NUMBER = "6289669040071";          // international format, no "+" / spaces
 const BUSINESS_EMAIL = "hello@waffleman-bali.com";
 const REQUEST_TIMEOUT_MS = 6000;                  // max wait for Google Sheets before continuing anyway
 const CART_STORAGE_KEY = "waffleman_cart_v1";
