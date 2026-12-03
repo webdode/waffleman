@@ -3,9 +3,9 @@
    ------------------------------------------------------------
    ⚙️  CONFIGURATION — edit these values only
    ============================================================ */
-const GOOGLE_SCRIPT_URL = "MASUKKAN_URL_WEB_APP_DISINI";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxKgSd9NX2nT9yn88eh2hPuoRjqRw0y7X38ZYClJu3JpiFNURX5PDnkXXF6JWj-37bvXw/exec";
 
-const WHATSAPP_NUMBER = "6289669040071";          // international format, no "+" / spaces
+const WHATSAPP_NUMBER = "628993366815";          // international format, no "+" / spaces
 const BUSINESS_EMAIL = "hello@waffleman-bali.com";
 const REQUEST_TIMEOUT_MS = 6000;                  // max wait for Google Sheets before continuing anyway
 const CART_STORAGE_KEY = "waffleman_cart_v1";
