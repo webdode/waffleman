@@ -1,0 +1,44 @@
+<!-- ============================================================
+     WAFFLEMAN — SHARED HEADER
+     Edit this file once; it's injected into every page by js/components.js
+     ============================================================ -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span><i data-lucide="map-pin"></i> Jl. Legian, Kuta — Bali</span>
+    <span class="topbar__hide-sm"><i data-lucide="clock"></i> Open daily 08:00 – 23:00</span>
+    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> WhatsApp Us</a>
+  </div>
+</div>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container navbar__inner">
+    <a href="index.html" class="brand" aria-label="Waffleman home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#C8862A"/>
+          <g stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round">
+            <path d="M14 8v24M26 8v24M8 14h24M8 26h24"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand__text">Waffle<b>man</b><small>Legian · Bali</small></span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" data-nav="index"><i data-lucide="home"></i> Home</a></li>
+      <li><a href="menu.html" data-nav="menu"><i data-lucide="utensils"></i> Menu</a></li>
+      <li><a href="tours.html" data-nav="tours"><i data-lucide="palmtree"></i> Tours &amp; Info</a></li>
+      <li><a href="contact.html" data-nav="contact"><i data-lucide="phone"></i> Contact</a></li>
+    </ul>
+
+    <div class="navbar__actions">
+      <button class="cart-btn" type="button" data-open-cart aria-label="Open your order">
+        <i data-lucide="shopping-bag"></i>
+        <span class="cart-count" data-cart-count>0</span>
+      </button>
+      <button class="burger" type="button" data-nav-toggle aria-label="Toggle menu" aria-controls="nav-links" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
